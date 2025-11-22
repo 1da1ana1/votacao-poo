@@ -1,18 +1,36 @@
-## Getting Started
+# Sistema de Votação Distribuída - POO II
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Projeto desenvolvido para a disciplina de Programação Orientada a Objetos II (Si400).
+Simula um sistema de urna eletrônica distribuída (Cliente-Servidor) via TCP/IP.
 
-## Folder Structure
+## 🚀 Como Rodar
 
-The workspace contains two folders by default, where:
+Para executar o projeto no VS Code, siga **estritamente** esta ordem:
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+### 1. Iniciar o Servidor (Obrigatório ser o primeiro)
+1. Abra o arquivo `src/server/ServerStart.java`.
+2. Clique em **Run** (ou no botão de Play ▷).
+3. Aguarde a mensagem no terminal: `Server listening on port: 5555`.
+4. **Não feche** esse terminal.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+### 2. Iniciar o Cliente (Eleitor)
+1. Com o servidor rodando, abra o arquivo `src/client/ClientStart.java`.
+2. Clique em **Run** (ou no botão de Play ▷).
+3. A janela de votação abrirá.
+4. Digite o CPF (apenas números) e vote.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+### 3. Testando Múltiplos Votos
+Para simular várias pessoas votando ao mesmo tempo:
+* Rode o `ClientStart.java` novamente sem fechar o anterior.
+* Uma nova janela abrirá. Use um CPF diferente para votar.
 
-## Dependency Management
+---
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## ⚙️ Configuração para 2 Computadores (Opcional)
+Para rodar em rede (um PC sendo Servidor e outro Cliente):
+
+1. No **PC Servidor**: Descubra o IP (comando `ipconfig` no terminal).
+2. No **PC Cliente**: Abra o arquivo `src/client/ClientWindow.java`.
+3. Altere a linha do IP:
+   ```java
+   private static final String SERVER_IP = "SEU.IP.AQUI"; // Ex: 192.168.0.15
